@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORBITAL | PROXIMA ENGINE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="main-body">
+    <canvas id="mainCanvas"></canvas>
+
+    <div id="ui-container" class="hud-layer">
+        
+        <div id="telemetry" class="panel top-left">
+            <div class="glitch-label">SYSTEM_STATUS: <span id="status-text" class="white">NOMINAL</span></div>
+            <div class="data-row">FPS: <span id="fps-val" class="val">--</span></div>
+            <div class="data-row">COORDS: <span id="coord-val" class="val">0, 0, 0</span></div>
+            <div class="data-row">SPD: <span id="speed-val" class="val">0</span> KM/H</div>
+            <div class="data-row">ALT: <span id="alt-val" class="val">180</span> M</div>
+            <div class="data-row">PIT: <span id="pitch-val" class="val">0.4</span>°</div>
+            <div class="data-row">ENERGY: <div class="energy-bar-container"><div id="energy-bar" class="energy-bar"></div></div></div>
+        </div>
+
+        <div class="panel top-right">
+            <div class="glitch-label">FLIGHT_TELEMETRY</div>
+            <div class="data-row white">SECTOR: <span class="val">PROXIMA_B</span></div>
+            <div class="data-row white">LOAD: <span class="val">OPTIMIZED</span></div>
+        </div>
+
+        <div class="panel bottom-left" id="log-console"></div>
+
+        <div class="panel bottom-right">
+            <div class="glitch-label">INPUT_MAPPING</div>
+            <div class="data-row white">W/S: THROTTLE / BRAKE</div>
+            <div class="data-row white">A/D: YAW STEERING</div>
+            <div class="data-row white">MOUSE: PITCH / LOOK</div>
+        </div>
+
+        <div id="crosshair">+</div>
+        <div id="warning-overlay">TERRAIN_COLLISION_IMMINENT</div>
+    </div>
+
+    <svg class="warp-filter">
+        <defs>
+            <filter id="warp">
+                <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="2" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+        </defs>
+    </svg>
+
+    <script src="world.js"></script>
+    <script src="camera.js"></script>
+    <script src="audio.js"></script>
+    <script src="fx.js"></script>
+    <script src="renderer.js"></script>
+    <script src="engine.js"></script>
+</body>
+</html>

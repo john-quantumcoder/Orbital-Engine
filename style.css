@@ -1,0 +1,172 @@
+:root {
+    --neon: #00f2ff;
+    --danger: #ff003c;
+    --warning: #ffae00;
+    --bg: #010208;
+    --panel-bg: rgba(0, 10, 20, 0.85);
+    --glass: rgba(0, 242, 255, 0.05);
+}
+
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    background: var(--bg);
+    color: var(--neon);
+    font-family: 'Consolas', 'Courier New', monospace;
+    overflow: hidden;
+    text-shadow: 0 0 8px rgba(0, 242, 255, 0.4);
+}
+
+/* VIGNETTE & DEPTH EFFECT */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 40%, rgba(1, 2, 8, 0.9) 100%);
+    z-index: 99;
+    pointer-events: none;
+}
+
+/* SCANLINE OVERLAY */
+body::after {
+    content: " ";
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+    background-size: 100% 4px;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.2;
+}
+
+canvas { 
+    display: block; 
+    width: 100vw;
+    height: 100vh;
+    filter: saturate(1.1) brightness(1.1);
+}
+
+/* --- HUD CONTAINERS --- */
+.hud-layer {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 101;
+}
+
+.panel {
+    position: absolute;
+    background: var(--panel-bg);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    padding: 15px;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Angular Clip-Paths for Drone Aesthetics */
+.top-left { 
+    top: 30px; left: 30px; min-width: 250px; 
+    border-top: 3px solid var(--neon);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 90% 100%, 0 100%);
+}
+
+.top-right { 
+    top: 30px; right: 30px; min-width: 250px; 
+    border-top: 3px solid var(--neon); 
+    text-align: right; 
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 10% 100%, 0 85%);
+}
+
+.bottom-left { 
+    bottom: 30px; left: 30px; width: 380px; height: 160px; 
+    border-bottom: 3px solid var(--neon);
+    clip-path: polygon(0 15%, 10% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.bottom-right { 
+    bottom: 30px; right: 30px; min-width: 280px; 
+    border-bottom: 3px solid var(--neon); 
+    text-align: right; opacity: 0.7; 
+    clip-path: polygon(0 0, 90% 0, 100% 15%, 100% 100%, 0 100%);
+}
+
+/* UI Elements */
+#crosshair {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px; color: #fff; opacity: 0.3;
+}
+
+#warning-overlay {
+    position: absolute; top: 25%; left: 50%;
+    transform: translateX(-50%);
+    color: var(--danger);
+    font-weight: bold;
+    font-size: 24px;
+    letter-spacing: 8px;
+    text-align: center;
+    text-transform: uppercase;
+    display: none;
+    animation: blink 0.4s infinite;
+}
+
+.data-row { margin: 6px 0; font-size: 13px; letter-spacing: 1px; }
+.val { color: #fff; font-weight: bold; float: right; }
+.white { color: #fff; text-shadow: 0 0 10px #fff; }
+
+/* --- EFFECTS & ANIMATIONS --- */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+.shake { animation: cockpitShake 0.1s infinite; }
+@keyframes cockpitShake {
+    0% { transform: translate(2px, 2px); }
+    25% { transform: translate(-2px, -3px); }
+    50% { transform: translate(-4px, 1px); }
+    75% { transform: translate(4px, 3px); }
+    100% { transform: translate(1px, -2px); }
+}
+
+.log-line { 
+    margin: 4px 0; font-size: 11px;
+    border-left: 2px solid var(--neon); padding-left: 8px;
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes slideIn { 
+    from { transform: translateX(-20px); opacity: 0; } 
+    to { transform: translateX(0); opacity: 1; } 
+}
+
+/* SVG Filter visibility */
+.warp-filter {
+    position: absolute;
+    width: 0; height: 0;
+    visibility: hidden;
+}
+
+/* Energy Bar Styles */
+.energy-bar-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 10, 20, 0.8);
+    border: 1px solid var(--neon);
+    border-radius: 2px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.energy-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--neon);
+    transition: width 0.3s ease, background 0.3s ease;
+    box-shadow: 0 0 10px var(--neon);
+}
+
+.low-energy-blink {
+    animation: energyBlink 0.5s infinite;
+}
+
+@keyframes energyBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
